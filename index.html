@@ -36,14 +36,14 @@ em{font-style:normal;font-size:.8em;font-weight:600;color:var(--madder);white-sp
 body.locked #loom{z-index:0}
 #lock{position:relative;z-index:1;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;padding:32px clamp(22px,8vw,120px);color:#fff;transition:opacity .35s,transform .5s}
 #lock.go-away{opacity:0;transform:scale(.97);pointer-events:none}
-#gate,#whois{width:min(100%,400px);background:var(--night);border-radius:22px;padding:28px;box-shadow:0 0 0 1px #ffffff1c,0 24px 60px #0007}
+#gate,#whois,#stuck{width:min(100%,400px);background:var(--night);border-radius:22px;padding:28px;box-shadow:0 0 0 1px #ffffff1c,0 24px 60px #0007}
 #lock h1{font-size:clamp(46px,9vw,72px);font-weight:750;margin-bottom:12px}
 #lock p{color:#cfe3df}#gate>label:not(.keep){display:block;margin:24px 0 6px;font-weight:600}
 .field{display:flex;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden}
 .field input{flex:1;min-width:0;border:0;background:none;padding:14px 16px;font-size:20px;outline:0}.field:focus-within{box-shadow:0 0 0 3px #ff9d2e}
 .field button{padding:0 16px;font-weight:600;color:var(--soft)}
 .keep{display:flex;gap:10px;align-items:center;margin:16px 0 20px;min-height:32px}.keep input{width:22px;height:22px;accent-color:var(--gold)}
-#open{width:100%}#gatemsg{margin-top:14px;min-height:28px;color:#ffc9bf!important}
+#open,#stuck .go{width:100%}#stuck .go{margin-top:24px}#gatemsg{margin-top:14px;min-height:28px;color:#ffc9bf!important}
 #whois{width:min(100%,520px)}#whois h1{font-size:clamp(36px,7vw,52px)}#whois div{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:12px;margin-top:26px}
 #whois button{display:grid;justify-items:center;gap:10px;padding:16px 6px;border-radius:16px;background:#ffffff12;font:600 18px var(--head);transition:transform .35s var(--out),background .2s}#whois button:hover{background:#ffffff24;transform:translateY(-4px)}#whois .tile{width:72px;height:72px}
 
@@ -126,6 +126,9 @@ img[alt]{transition:opacity .6s}.strip img:not(.in),.shots img:not(.in){opacity:
 .yr .acts .go{min-width:210px}.cnt{font:600 24px/1.2 var(--head);margin:32px 0 16px}
 .alive{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:16px 8px}.soul{display:grid;justify-items:center;text-align:center;line-height:1.2}.soul b{font-weight:600;font-size:16px;margin-top:6px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.soul small{color:var(--soft);font-size:15.5px}.soul .tile{transition:transform .3s var(--out)}.soul:hover .tile{transform:scale(1.1) rotate(3deg)}
 @media(max-width:860px){.yr{padding-top:78px}.yr .top{flex-direction:column;align-items:start;gap:12px;min-height:178px}#ye{align-content:start}.scrub{height:230px;margin-top:12px}.yr .acts{flex-wrap:nowrap;gap:8px}.yr .acts .go{min-width:0;flex:1;padding-inline:8px}.yr .acts .quiet{padding-inline:10px;font-size:16px}#ye button:nth-child(n+2){display:none}}
+/* On a phone the words matter more than the arrows, and the Polish words are longer */
+@media(max-width:440px){.yr .acts .quiet svg{display:none}}
+@media(max-width:340px){.yr .acts .go svg,.find span{display:none}}
 
 /* Places */
 .place{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;width:min(1240px,100% - 40px);margin:88px auto 0}.place:nth-of-type(even) .shots{order:2}
@@ -196,7 +199,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock. Ta strona wymaga JavaScriptu.</noscript>
-<script>const VAULT={"salt":"vBCn4jGgQ8LMu64WPVAVGA==","rounds":1000000,"langs":["en","pl"],"files":["084497a236f1cb49.bin","0c70c57ff0d90040.bin","95eab2c436a81f74.bin","4561a53c8350ac17.bin","cb7d897eed1aab41.bin","c12c591f147ab002.bin"]};</script>
+<script>const VAULT={"salt":"vBCn4jGgQ8LMu64WPVAVGA==","rounds":1000000,"langs":["en","pl"],"files":["4de98c42d4195f08.bin","44a6c665c334a852.bin","22e1cac2e8493795.bin","b318edfa45193217.bin","0ed43e9802c4cacf.bin","dcc341d664bfd81e.bin"]};</script>
 <script>/* ── Every word the app shows, in each language. No family names here: this file is public ── */
 const NAME = 'Wątki'
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1)
@@ -214,7 +217,7 @@ const WORDS = {
     return {
       code: 'EN', language: 'English',
       intro: 'A private family tree. Type the five words you were given.', password: 'Password', show: 'Show', hide: 'Hide', keep: 'Remember me on this device', open: 'Open', opening: 'Opening…',
-      offline: 'The tree couldn’t be loaded. Check your connection and try again.', wrong: 'That’s not the right password. It’s five words. Capitals, spaces and dashes don’t matter.',
+      offline: 'The tree couldn’t be loaded. Check your connection and try again.', stillSaved: 'This device still remembers the password.', again: 'Try again', wrong: 'That’s not the right password. It’s five words. Capitals, spaces and dashes don’t matter.',
       whois: 'Who’s looking?', whoisText: 'The tree will show how everyone is related to you.',
       home: 'Home', tree: 'Tree', years: 'Years', places: 'Places', solve: 'Still to solve', find: 'Find someone', main: 'Main', about: 'About this person', close: 'Close', stop: 'Stop',
       you: 'You', byMarriage: 'Family by marriage', maybe: 'Possible match', maybes: 'Possible matches', isNew: 'New to the tree', fresh: 'New',
@@ -277,7 +280,7 @@ const WORDS = {
     return {
       code: 'PL', language: 'Polski',
       intro: 'Prywatne drzewo rodzinne. Wpisz pięć słów, które dostałeś lub dostałaś.', password: 'Hasło', show: 'Pokaż', hide: 'Ukryj', keep: 'Zapamiętaj mnie na tym urządzeniu', open: 'Otwórz', opening: 'Otwieram…',
-      offline: 'Nie udało się wczytać drzewa. Sprawdź połączenie i spróbuj ponownie.', wrong: 'To nie jest właściwe hasło. Składa się z pięciu słów. Wielkie litery, spacje i myślniki nie mają znaczenia.',
+      offline: 'Nie udało się wczytać drzewa. Sprawdź połączenie i spróbuj ponownie.', stillSaved: 'To urządzenie nadal pamięta hasło.', again: 'Spróbuj ponownie', wrong: 'To nie jest właściwe hasło. Składa się z pięciu słów. Wielkie litery, spacje i myślniki nie mają znaczenia.',
       whois: 'Kto ogląda?', whoisText: 'Drzewo pokaże, kim każda osoba jest dla Ciebie.',
       home: 'Start', tree: 'Drzewo', years: 'Lata', places: 'Miejsca', solve: 'Zagadki', find: 'Znajdź osobę', main: 'Menu', about: 'O tej osobie', close: 'Zamknij', stop: 'Zakończ',
       you: 'Ty', byMarriage: 'Rodzina przez małżeństwo', maybe: 'Możliwe dopasowanie', maybes: 'Możliwe dopasowania', isNew: 'Nowa osoba w drzewie', fresh: 'Nowe',
@@ -602,7 +605,9 @@ const Tree = (() => {
   function fly(to, ms = 1300, arc = 0) { if (calm.matches || !ms) { cam = { ...to }; flight = null; go(); return }
     const d = Math.hypot(to.x - cam.x, to.y - cam.y) * Math.min(to.k, cam.k); flight = { from: { ...cam }, to, t0: performance.now(), ms: ms + Math.min(d, 1500) * (arc ? .5 : 0), dip: arc ? Math.min(.55, d / 4200) : 0 }; go() }
   const focus = (id, k = innerWidth < 860 ? .92 : 1.1, ms = 1200) => { const [x, y] = pos(id), i = inset(); fly({ x: x + i.x / k, y: y + i.y / k, k }, ms, 1) }
-  const fit = (ids = D.people.map(p => p.id), ms = 1300, max = 1) => { const v = ids.map(pos), x0 = Math.min(...v.map(p => p[0])) - 100, x1 = Math.max(...v.map(p => p[0])) + 100, y0 = Math.min(...v.map(p => p[1])) - 80, y1 = Math.max(...v.map(p => p[1])) + 130; const i = inset(), side = innerWidth < 860 && !i.y ? 66 : 0; const k = clamp(Math.min((w - side - i.x * 2) / (x1 - x0), (h - 170 - i.y * 2) / (y1 - y0)), kmin, max); fly({ x: (x0 + x1) / 2 + (i.x + side / 2) / k, y: (y0 + y1) / 2 + (i.y - 26) / k, k }, ms) } // sits a little low, clear of the menu bar, and on a phone a little left, clear of the buttons
+  // Room to leave at the top and bottom. On an upright phone the tree goes between the menu bar and the key, so that the key never covers a name.
+  const margins = () => { const key = innerWidth < 860 && h > w && !inset().y && $('.key'); return key ? [70, h - key.offsetTop] : [111, 59] }
+  const fit = (ids = D.people.map(p => p.id), ms = 1300, max = 1) => { const v = ids.map(pos), x0 = Math.min(...v.map(p => p[0])) - 100, x1 = Math.max(...v.map(p => p[0])) + 100, y0 = Math.min(...v.map(p => p[1])) - 80, y1 = Math.max(...v.map(p => p[1])) + 130; const i = inset(), side = innerWidth < 860 && !i.y ? 66 : 0, [head, foot] = margins(); const k = clamp(Math.min((w - side - i.x * 2) / (x1 - x0), (h - head - foot - i.y * 2) / (y1 - y0)), kmin, max); fly({ x: (x0 + x1) / 2 + (i.x + side / 2) / k, y: (y0 + y1) / 2 + (i.y + (foot - head) / 2) / k, k }, ms) } // on a phone it sits a little left, clear of the buttons
   function hit([mx, my]) { const x = cam.x + (mx - w / 2) / cam.k, y = cam.y + (my - h / 2) / cam.k, r = Math.max(R + 10, 17 / cam.k); let best, bd = 1e9; for (const p of D.people) { const q = pos(p.id), dx = Math.abs(q[0] - x), dy = q[1] - y; if (dx < Math.max(r, 60) && dy < r && dy > -Math.max(r, 92)) { const d = dx + Math.abs(dy); if (d < bd) { bd = d; best = p.id } } } return best }
   function choose(id, p) { sel = id; path = p || (id ? rel(id).path : []); lit = null; if (id) { lit = new Set(path); (function up(i) { lit.add(i); P[i].parents.forEach(up) })(id);; for (const c of [...partners(id).map(x => x.id), ...kids(id).map(x => x.id)]) lit.add(c) } beadT = performance.now(); go() }
   const go = () => { dirty = true; if (!raf && alive) raf = requestAnimationFrame(frame) }
@@ -655,7 +660,7 @@ const Tree = (() => {
     if (far && !lit) { g.globalAlpha = far; g.textBaseline = 'bottom'; const f = (w < 600 ? (k < .05 ? 12 : 14) : 17) / k; g.font = `700 ${f}px "Bricolage Grotesque",sans-serif`; g.lineWidth = f * .4; g.strokeStyle = NIGHT; const said = [] // names that would touch are stacked
       for (const t of D.threads) { const v = t.people.map(pos), y = Math.min(...v.map(p => p[1])), row = v.filter(p => p[1] === y), mid = row.reduce((s, p) => s + p[0], 0) / row.length, half = g.measureText(t.name).width / 2 + 8 / k, x = Math.abs(mid - cam.x) < w / 2 / k ? clamp(mid, cam.x - w / 2 / k + half, cam.x + w / 2 / k - half) : mid; let ty = y - R - 10 / k; while (said.some(s => Math.abs(s[0] - x) < s[2] + half && Math.abs(s[1] - ty) < f * 1.1)) ty -= f * 1.15; said.push([x, ty, half]); g.fillStyle = WOOLS[t.id][1]; g.strokeText(t.name, x, ty); g.fillText(t.name, x, ty) } g.globalAlpha = 1 }
   }
-  const small = () => { const [x0, y0, x1, y1] = bounds(); return Math.min((w - 66) / (x1 - x0 + 200), (h - 170) / (y1 - y0 + 210)) > .45 } // everyone fits on screen with readable names
+  const small = () => { const [x0, y0, x1, y1] = bounds(); const [head, foot] = margins(); return Math.min((w - 66) / (x1 - x0 + 200), (h - head - foot) / (y1 - y0 + 210)) > .45 } // everyone fits on screen with readable names
   return { mount, focus, fit, small, choose, zoomTo, regrow() { grown = calm.matches ? 1 : 0; t0 = 0; go() }, finish() { grown = 1 }, stop() { alive = false; cancelAnimationFrame(raf); raf = 0 }, size, go, get cam() { return cam }, start(c) { cam = c } }
 })()
 
@@ -675,22 +680,38 @@ let view = '', leave = null, person = null
 function frame() {
   app.innerHTML = `<header id="bar"><button class="brand" data-go="home">${tile(ME)}<span>${NAME}</span></button>
     <nav aria-label="${W.main}">${VIEWS.map(k => `<button data-go="${k}">${icon(k)}<span>${W[k]}</span></button>`).join('')}</nav>
-    ${LANGS.filter(l => l !== LANG).map(l => `<button class="other" data-lang="${l}" lang="${l}" aria-label="${WORDS[l].language}">${WORDS[l].code}</button>`).join('')}<button class="find" data-act="search">${icon('search')}<span>${W.find}</span></button></header>
+    ${LANGS.filter(l => l !== LANG).map(l => `<button class="other" data-lang="${l}" lang="${l}" aria-label="${WORDS[l].language}">${WORDS[l].code}</button>`).join('')}<button class="find" data-act="search" aria-label="${W.find}">${icon('search')}<span>${W.find}</span></button></header>
     <div id="view" tabindex="-1"></div>
     <aside id="sheet" aria-label="${W.about}" inert></aside><div id="tour" inert></div>
     <dialog id="dlg"></dialog><p id="toast" role="status"></p>`
 }
+let turning = null, caught = null   // the page change now playing, and a tap made during it
 function route(push = true) {
   // read the address each time it is needed: with quick taps, an earlier switch can run after a later one
   const want = () => { const [v, id] = location.hash.slice(1).split('/'); return [VIEWS.includes(v) ? v : 'home', id] }
   const swap = () => { const [nv] = want(); if (nv !== view) { leave && leave(); leave = null; endTour(false); view = nv; document.body.dataset.view = nv; $$('#bar [data-go]').forEach(b => b.closest('nav') && (b.dataset.go === nv ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'))); $('#view').innerHTML = ''; PAGES[nv]($('#view')); if (nv !== 'tree') scrollTo(0, 0) } }
   const then = () => { const [, id] = want(); P[id] ? showPerson(id) : hidePerson() }
   if (want()[0] !== view && view && document.startViewTransition && !calm.matches) {
-    const vt = document.startViewTransition(() => { hidePerson(); swap() })
+    const vt = turning = document.startViewTransition(() => { hidePerson(); swap() })
     vt.ready.catch(() => {})                // tapping again before it ends skips the animation, which is fine
-    vt.finished.finally(() => { const [, id] = want(); if (P[id] && person !== id) showPerson(id) })
+    vt.finished.finally(() => { if (turning === vt) turning = null; const [, id] = want(); if (P[id] && person !== id) showPerson(id) })
   } else { swap(); then() }
 }
+// While a page change plays, the browser gives every tap to the page as a whole and not to the button under it. So a tap ends the
+// animation and is then passed on. Some phones also pass it on themselves, so only the first of the two counts.
+addEventListener('pointerdown', e => {
+  caught = null; if (!turning) return
+  if (e.isPrimary && !e.button) { const c = caught = { x: e.clientX, y: e.clientY, settled: turning.finished }; setTimeout(() => { if (caught === c) caught = null }, 1200) }
+  turning.skipTransition()
+}, true)
+addEventListener('pointerup', async e => {
+  const c = caught; if (!c || Math.hypot(e.clientX - c.x, e.clientY - c.y) > 10) return
+  await c.settled; if (!c.sent) { c.sent = true; document.elementFromPoint(c.x, c.y)?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })) }
+}, true)
+addEventListener('click', e => {
+  if (!caught || !e.isTrusted || !e.detail || e.target === document.documentElement) return   // detail is 0 when the keyboard pressed it
+  if (caught.sent) { e.preventDefault(); e.stopPropagation() } else caught.sent = true
+}, true)
 const go = h => { if (location.hash === '#' + h) route(); else location.hash = h }
 const openPerson = id => { endTour(false); go(view + '/' + id) }
 const closePerson = () => go(view)
@@ -863,9 +884,10 @@ async function enter(quick) {
   frame(); const show = () => { lock.remove(); document.body.classList.remove('locked'); app.hidden = false; route() }
   if (quick) { $('#loom').hidden = true; show() } else { lock.classList.add('go-away'); Loom.open(show) }
 }
+const noFit = err => err.name === 'OperationError'   // the password doesn’t fit. Any other error means the file never arrived.
 $('#gate').addEventListener('submit', async e => { e.preventDefault(); const b = $('#open'), m = $('#gatemsg'); b.disabled = true; b.textContent = W.opening; m.textContent = ''
   try { const k = await makeKey($('#pass').value); D = await openVault(k); if ($('#keep').checked) store.set('key', k); $('#pass').value = ''; enter() }
-  catch (err) { m.textContent = err.message === 'load' || err instanceof TypeError ? W.offline : W.wrong; b.disabled = false; b.textContent = W.open; if (!calm.matches) $('.field').animate([{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], 260); $('#pass').select() } })
+  catch (err) { m.textContent = noFit(err) ? W.wrong : W.offline; b.disabled = false; b.textContent = W.open; if (!calm.matches) $('.field').animate([{ transform: 'none' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(7px)' }, { transform: 'none' }], 260); $('#pass').select() } })
 $('#peek').onclick = e => { const i = $('#pass'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; e.target.textContent = on ? W.hide : W.show; e.target.setAttribute('aria-pressed', on) }
  // Swap every label when the language changes. Before the tree is unlocked that is only the lock page.
 function speak(lang) {
@@ -878,7 +900,31 @@ function dressLock() {
 }
 // The Polish letters are in a separate font file. Canvas text can’t wait for it, so it is fetched first and the tree is redrawn when it lands.
 const warmFonts = () => document.fonts && Promise.all(['600 16px "Bricolage Grotesque"', '700 16px "Bricolage Grotesque"', '400 16px "Atkinson Hyperlegible Next"'].map(f => document.fonts.load(f, 'aąćęłńóśźżäöüß'))).then(() => { if (view === 'tree') Tree.go() }).catch(() => {})
-;(async () => { dressLock(); Loom.start(); fetchFile(0).catch(() => {}); const k = await store.get('key'); if (k) { $('#gate').style.visibility = 'hidden'; try { D = await openVault(k); return enter(true) } catch { await store.del('key'); $('#gate').style.visibility = '' } } if (matchMedia('(pointer:fine)').matches) $('#pass').focus() })()
+// The page names the exact files it needs. If one is missing, this is an old copy from before an update, so fetch the new page, but only once.
+let leaving = false
+function oldCopy(err) {
+  if (leaving || err.message !== 'load') return leaving
+  try { const s = sessionStorage; if (s.getItem('watki-again')) return false; s.setItem('watki-again', 1); if (!s.getItem('watki-again')) return false } catch { return false }
+  location.reload(); return leaving = true
+}
+const upToDate = () => { try { sessionStorage.removeItem('watki-again') } catch {} }
+// Open with the key saved on this device. It is forgotten only when it no longer fits, never because of a weak signal.
+async function start() {
+  const gate = $('#gate'), k = await store.get('key'); gate.hidden = !!k
+  for (const pause of k ? [600, 1800, 0] : []) {
+    try { D = await openVault(k); $('#stuck')?.remove(); return enter(true) }
+    catch (err) {
+      if (noFit(err)) { await store.del('key'); gate.hidden = false; break }
+      if (oldCopy(err)) return
+      await wait(pause)
+    }
+  }
+  $('#stuck')?.remove(); if (!gate.hidden) { if (matchMedia('(pointer:fine)').matches) $('#pass').focus(); return }
+  const w = document.createElement('div'); w.id = 'stuck'; w.innerHTML = `<h1>${NAME}</h1><p role="status">${W.offline} ${W.stillSaved}</p><button type="button" class="go">${W.again}</button>`
+  $('#lock').append(w); const b = $('button', w); b.focus({ preventScroll: true })
+  b.onclick = () => { b.disabled = true; b.textContent = W.opening; upToDate(); start() }
+}
+dressLock(); Loom.start(); fetchFile(0).then(upToDate, oldCopy); start()
 </script>
 </body>
 </html>
