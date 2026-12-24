@@ -25,7 +25,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #view:focus{outline:0}
 .tile{display:block;width:56px;height:56px;border-radius:16%;flex:none}
 .go,.quiet,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 22px;border-radius:12px;font:600 18px/1.2 var(--body);transition:transform .25s var(--out),background .2s,box-shadow .25s}
-.go{background:var(--gold);color:#241a00}.go:hover{background:#ffc873}.go:active,.quiet:active,.ghost:active{transform:scale(.96)}
+.go{background:var(--gold);color:#241a00;text-decoration:none}.go:hover{background:#ffc873}.go:active,.quiet:active,.ghost:active{transform:scale(.96)}
 .quiet{background:#e7e1d3;color:var(--ink)}.quiet:hover{background:#dbd3c1}.quiet:disabled{opacity:.4;cursor:default}
 .ghost{border:2px solid #ffffff66;color:#fff}.ghost:hover{border-color:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
@@ -162,7 +162,7 @@ img[alt]{transition:opacity .6s}.strip img:not(.in),.shots img:not(.in){opacity:
 .mapnote{margin-top:28px;color:var(--soft);font-size:16px}.signin{margin:-4px 0 12px;color:var(--soft);font-size:16px;line-height:1.45}#sheet .who~.story+.ref{margin-top:8px}
 
 /* The missing step in the tree, explained on the first page and above the stories */
-.gapcard{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 40px;align-items:center;padding:28px 30px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px #f0d090}.gapcard h2{font-size:clamp(26px,3vw,34px);font-weight:750;margin-bottom:10px}.gapcard p{max-width:62ch}.gapcard .go{margin-top:18px}.gapcard .folk{flex-direction:column}.gapcard .folk button{background:var(--page)}
+.gapcard{display:grid;grid-template-columns:1.4fr 1fr;gap:20px 40px;align-items:center;padding:28px 30px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px #f0d090}.gapcard h2{font-size:clamp(26px,3vw,34px);font-weight:750;margin-bottom:10px}.gapcard p{max-width:62ch}.gapcard .acts{margin-top:18px}.gapcard .folk{flex-direction:column}.gapcard .folk button{background:var(--page)}
 @media(max-width:860px){.gapcard{grid-template-columns:1fr;padding:22px 20px}}
 
 /* Years */
@@ -249,7 +249,7 @@ dialog[open]{animation:up .5s var(--out)}
 </main>
 <div id="app" hidden></div>
 <noscript>This page needs JavaScript to unlock. Ta strona wymaga JavaScriptu.</noscript>
-<script>const VAULT={"salt":"vBCn4jGgQ8LMu64WPVAVGA==","rounds":1000000,"langs":["en","pl"],"files":["90fd266a499b39b6.bin","4fa522725a187061.bin","a2a94486121192d2.bin","c144039a62e3987a.bin","a7fe9b91b22b03dd.bin","54cffabe57b7be7e.bin"]};</script>
+<script>const VAULT={"salt":"vBCn4jGgQ8LMu64WPVAVGA==","rounds":1000000,"langs":["en","pl"],"files":["e13a5624d16878d6.bin","5bb31e92e602b019.bin","9b4f4cf72dfb3a31.bin","610b3ca938886336.bin","2f16c0e6df365b4f.bin","639accdf886c2d1d.bin"]};</script>
 <script>/* ── Every word the app shows, in each language. No family names here: this file is public ── */
 const NAME = 'Wątki'
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1)
@@ -272,7 +272,7 @@ const WORDS = {
       home: 'Home', tree: 'Tree', stories: 'Stories', years: 'Years', places: 'Places', map: 'Map', solve: 'Still to solve', short: { solve: 'Solve' }, find: 'Find someone', main: 'Main', about: 'About this person', close: 'Close', stop: 'Stop',
       you: 'You', byMarriage: 'Family by marriage', maybe: 'Possible match', maybes: 'Possible matches', isNew: 'New to the tree', fresh: 'New',
       maybeNote: (name, m) => `<b>This one isn’t proved.</b> ${name} is a name in an index or a parish register that fits the gap, but something is still missing: an age, a parent’s name or the full entry. Anything resting on ${m ? 'him' : 'her'} should be read with that in mind.`,
-      oneOf: k => `One of ${num[k] || k} brothers`, whichOne: k => k === 3 ? 'It was one of these three' : `It was one of these ${num[k] || k}`, gap: 'The missing step', orBrother: l => `Your ${l.n} or his brother`, wifeOfOne: k => `Married to one of the ${num[k] || k} brothers`,
+      oneOf: k => `One of ${num[k] || k} brothers`, whichOne: k => k === 3 ? 'It was one of these three' : `It was one of these ${num[k] || k}`, gap: 'The missing step', orBrother: l => `Your ${l.n} or his brother`, wifeOfOne: k => `Married to one of the ${num[k] || k} brothers`, ifOne: (l, name) => `If it was ${name}: your ${l.n}`,
       born: 'Born', died: 'Died', work: 'Work', aka: 'Also known as', connected: 'How you’re connected', follow: 'Follow this thread',
       sure: { known: 'Known', likely: 'Likely', possible: 'Possible' }, soft: { likely: 'likely', possible: 'possible' },
       sureText: { known: 'Records or family knowledge confirm every step.', likely: 'The evidence fits, but at least one step has no direct proof yet.', possible: 'At least one step is a best guess until a full record is checked.' },
@@ -292,7 +292,7 @@ const WORDS = {
       lookingAs: 'Looking as', lock: 'Lock this page',
       canvas: 'The whole family tree. Drag to move around and tap someone to read about them. Use Find someone for a list.', zoomIn: 'Zoom in', zoomOut: 'Zoom out', zoomAll: 'Show the whole tree', findMe: 'Find me', maybeKey: 'Possible person',
       storiesAbout: (k, name) => `${k > 1 ? 'Stories' : 'A story'} about ${name}`, lived: name => `Where ${name} lived`, recorded: name => `Where ${name} was recorded`, onMap: 'See it on the map', signIn: 'Some of these links go to FamilySearch. You need an account to see them, and it’s free.',
-      storiesTitle: 'Stories and professions', storiesText: 'Who they were, and what they did all day. It all comes from parish registers, censuses and army lists, and every story says where it’s from.', halves: ['Stories', 'Professions'], halvesLabel: 'Stories or professions',
+      storiesTitle: 'Stories and professions', storiesText: 'Who they were, and what they did all day. It all comes from old records and photographs, and every story says where it’s from.', halves: ['Stories', 'Professions'], halvesLabel: 'Stories or professions',
       did: 'What they did', didText: 'Every job the records mention. Tap one to see who did it.', oldWords: 'Words you don’t hear now', oldWordsText: 'What some of those jobs were, and the words the priests used.', origin: 'Source', origins: 'Sources', readIt: 'Read it',
       unwritten: 'Stories nobody wrote down', unwrittenText: k => `A register can’t say what someone was like, what made them laugh or whether they could sing. If you remember anything about these people, send ${k} a note and it can go on this page.`, noteAbout: (k, name) => `Send ${k} a note about ${name}`,
       few: 'A few of their stories', allStories: k => `Read all ${k} stories`, seeJobs: 'See what they did for a living', askWho: 'See who they were', toMap: 'See where they lived', toMapText: 'A map of every village and town, and who moved where.',
@@ -346,7 +346,7 @@ const WORDS = {
       home: 'Start', tree: 'Drzewo', stories: 'Historie', years: 'Lata', places: 'Miejsca', map: 'Mapa', solve: 'Zagadki', short: {}, find: 'Znajdź osobę', main: 'Menu', about: 'O tej osobie', close: 'Zamknij', stop: 'Zakończ',
       you: 'Ty', byMarriage: 'Rodzina przez małżeństwo', maybe: 'Możliwe dopasowanie', maybes: 'Możliwe dopasowania', isNew: 'Nowa osoba w drzewie', fresh: 'Nowe',
       maybeNote: name => `<b>To nie jest potwierdzone.</b> ${name} – to nazwisko z indeksu lub księgi parafialnej, które pasuje do luki, ale czegoś jeszcze brakuje: wieku, imion rodziców albo pełnego wpisu. Wszystko, co się na tym opiera, trzeba czytać ostrożnie.`,
-      oneOf: k => `Jeden z ${three(k)} braci`, whichOne: k => `Był to jeden z ${k === 3 ? 'tych trzech' : three(k)}`, gap: 'Brakujące ogniwo', orBrother: l => `${l.own ? cap(l.n) : 'Twój ' + l.n} albo jego brat`, wifeOfOne: k => `Żona jednego z ${three(k)} braci`,
+      oneOf: k => `Jeden z ${three(k)} braci`, whichOne: k => `Był to jeden z ${k === 3 ? 'tych trzech' : three(k)}`, gap: 'Brakujące ogniwo', orBrother: l => `${l.own ? cap(l.n) : 'Twój ' + l.n} albo jego brat`, wifeOfOne: k => `Żona jednego z ${three(k)} braci`, ifOne: (l, name) => `Jeśli to ${name}: ${l.own ? l.n : (l.f ? 'Twoja ' : 'Twój ') + l.n}`,
       born: 'Data urodzenia', died: 'Data śmierci', work: 'Praca', aka: 'Inne nazwiska', connected: 'Jak jesteście spokrewnieni', follow: 'Idź za tą nicią',
       sure: { known: 'Pewne', likely: 'Prawdopodobne', possible: 'Możliwe' }, soft: { likely: 'prawdopodobnie', possible: 'być może' },
       sureText: { known: 'Każdy krok potwierdzają dokumenty lub wiedza rodziny.', likely: 'Wszystko do siebie pasuje, ale co najmniej jeden krok nie ma jeszcze bezpośredniego potwierdzenia.', possible: 'Co najmniej jeden krok to przypuszczenie, dopóki nie sprawdzimy pełnego dokumentu.' },
@@ -366,7 +366,7 @@ const WORDS = {
       lookingAs: 'Ogląda', lock: 'Zablokuj stronę',
       canvas: 'Całe drzewo rodzinne. Przeciągnij, aby się przesuwać, i dotknij osoby, aby o niej przeczytać. Listę znajdziesz pod „Znajdź osobę”.', zoomIn: 'Przybliż', zoomOut: 'Oddal', zoomAll: 'Pokaż całe drzewo', findMe: 'Znajdź mnie', maybeKey: 'Możliwa osoba',
       storiesAbout: k => k > 1 ? 'Historie o tej osobie' : 'Historia o tej osobie', lived: (name, m) => m ? 'Gdzie mieszkał' : 'Gdzie mieszkała', recorded: () => 'Miejsca w dokumentach', onMap: 'Zobacz na mapie', signIn: 'Niektóre linki prowadzą do serwisu FamilySearch. Trzeba mieć tam konto, które jest bezpłatne.',
-      storiesTitle: 'Historie i zawody', storiesText: 'Kim byli i co robili na co dzień. Wszystko pochodzi z ksiąg parafialnych, spisów ludności i list wojskowych, a przy każdej historii podajemy źródło.', halves: ['Historie', 'Zawody'], halvesLabel: 'Historie lub zawody',
+      storiesTitle: 'Historie i zawody', storiesText: 'Kim byli i co robili na co dzień. Wszystko pochodzi z dawnych dokumentów i zdjęć, a przy każdej historii podajemy źródło.', halves: ['Historie', 'Zawody'], halvesLabel: 'Historie lub zawody',
       did: 'Czym się zajmowali', didText: 'Wszystkie zajęcia, o których mówią dokumenty. Dotknij, aby zobaczyć, kto je wykonywał.', oldWords: 'Dawne słowa', oldWordsText: 'Czym były niektóre z tych zajęć i co znaczyły słowa, których używali księża.', origin: 'Źródło', origins: 'Źródła', readIt: 'Czytaj',
       unwritten: 'Historie, których nikt nie spisał', unwrittenText: () => 'Księga nie powie, jaki ktoś był, co go śmieszyło ani czy umiał śpiewać. Jeśli pamiętasz coś o tych osobach, wyślij notatkę, a trafi na tę stronę.', noteAbout: (k, name) => `Wyślij notatkę: ${name}`,
       few: 'Kilka historii', allStories: k => `Czytaj wszystkie historie (${k})`, seeJobs: 'Zobacz, czym się zajmowali', askWho: 'Zobacz, kim byli', toMap: 'Zobacz, gdzie mieszkali', toMapText: 'Mapa wszystkich wsi i miast oraz tego, kto dokąd się przenosił.',
@@ -553,14 +553,26 @@ function related(a, b, deep = true) {
   for (const c of ps) { const s = blood(a, c.id); if (s && (!best || s.path.length < best.path.length)) best = { label: W.ofSpouse(s.label, spouse(c.id, b, c)), path: [...s.path, b] } }
   return best
 }
+// There is no word for the family of someone a relative married, but the way there can still be shown, through that wedding
+function throughMarriage(a, b) { let best = null
+  for (const c of D.couples) for (const [x, y] of [[c.a, c.b], [c.b, c.a]]) { const s = blood(a, x), r = s && related(y, b, false); if (r && (!best || s.path.length + r.path.length < best.path.length)) best = { label: null, path: [...s.path, ...r.path] } }
+  return best }
+// One of them may be the missing step. This works out what his children and his wife’s family would be if it was him
+function ifOne(id) {
+  for (const g of D.people.filter(p => p.oneOf)) for (const who of g.oneOf) for (const c of partners(who)) if (id !== c.id && related(c.id, id, false)) {
+    const k = kids(g.id), was = k.map(p => p.parents); k.forEach(p => { p.parents = [who, c.id] }); const r = related(ME, id); k.forEach((p, i) => { p.parents = was[i] }); if (r) return { label: r.label, path: r.path, who } }
+  return null }
 const relCache = {}
-const rel = id => relCache[ME + id] ||= related(ME, id) || { label: null, path: [ME, id] }
+const rel = id => relCache[ME + id] ||= (r => { const g = !r || P[id].parents.some(x => slot(x)) ? ifOne(id) : null
+  return g ? { label: r && r.label, path: g.path, guess: g } : r || throughMarriage(ME, id) || { label: null, path: [ME, id] } })(related(ME, id))
 const relText = id => {
-  const { label: l, path } = rel(id), s = weakest(path), soft = s === 'known' ? '' : ` (${W.soft[s]})`, at = slot(id), wife = !at && partners(id).map(c => slot(c.id)).find(Boolean)
+  const { label: l, path, guess } = rel(id), s = weakest(path), soft = s === 'known' ? '' : ` (${W.soft[s]})`, at = slot(id), wife = !at && partners(id).map(c => slot(c.id)).find(Boolean)
   if (at) { const x = rel(at.id).label; if (x && !x.you) return W.orBrother(x) + soft }      // one of the brothers who could fill the gap
   if (wife) return W.wifeOfOne(wife.oneOf.length) + soft
-  return !l ? W.byMarriage : l.you ? W.you : W.your(l) + soft }
-const linkSure = (a, b) => D.links[a + '>' + b] || D.links[b + '>' + a] || (D.couples.find(c => [c.a, c.b].includes(a) && [c.a, c.b].includes(b)) || {}).sure || 'known'
+  return guess ? W.ifOne(guess.label, first(P[guess.who])) : !l ? W.byMarriage + soft : l.you ? W.you : W.your(l) + soft }
+// b is one of those who may be the parent a is missing, or is married to one of them
+const fills = (a, b) => [b, ...partners(b).map(c => c.id)].some(x => { const g = slot(x); return !!g && P[a].parents.includes(g.id) })
+const linkSure = (a, b) => D.links[a + '>' + b] || D.links[b + '>' + a] || (D.couples.find(c => [c.a, c.b].includes(a) && [c.a, c.b].includes(b)) || {}).sure || (fills(a, b) || fills(b, a) ? 'possible' : 'known')
 const weakest = path => { const s = path.slice(1).map((x, i) => linkSure(path[i], x)); return s.includes('possible') ? 'possible' : s.includes('likely') ? 'likely' : 'known' }
 
 /* ── The loom behind the lock screen, and the cloth that covers the screen as it opens ── */
@@ -777,7 +789,7 @@ const Tree = (() => {
   const margins = () => { if (innerWidth >= 860 || h <= w || inset().y) return [111, 59]; const key = $('.key'), tools = $('.tools'); return [70, h - (key ? key.offsetTop : tools.offsetTop + tools.offsetHeight)] }
   const fit = (ids = D.people.map(p => p.id), ms = 1300, max = 1) => { const v = ids.map(pos), x0 = Math.min(...v.map(p => p[0])) - 100, x1 = Math.max(...v.map(p => p[0])) + 100, y0 = Math.min(...v.map(p => p[1])) - 80, y1 = Math.max(...v.map(p => p[1])) + 130; const i = inset(), side = innerWidth < 860 && !i.y ? 66 : 0, [head, foot] = margins(); const k = clamp(Math.min((w - side - i.x * 2) / (x1 - x0), (h - head - foot - i.y * 2) / (y1 - y0)), kmin, max); fly({ x: (x0 + x1) / 2 + (i.x + side / 2) / k, y: (y0 + y1) / 2 + (i.y + (foot - head) / 2) / k, k }, ms) } // on a phone it sits a little left, clear of the buttons
   function hit([mx, my]) { const x = cam.x + (mx - w / 2) / cam.k, y = cam.y + (my - h / 2) / cam.k, r = Math.max(R + 10, 17 / cam.k); let best, bd = 1e9; for (const p of D.people) { const q = pos(p.id), dx = Math.abs(q[0] - x), dy = q[1] - y; if (dx < Math.max(r, 60) && dy < r && dy > -Math.max(r, 92)) { const d = dx + Math.abs(dy); if (d < bd) { bd = d; best = p.id } } } return best }
-  function choose(id, p) { sel = id; path = p || (id ? rel(id).path : []); lit = null; if (id) { lit = new Set(path); (function up(i) { lit.add(i); P[i].parents.forEach(up) })(id);; for (const c of [...partners(id).map(x => x.id), ...kids(id).map(x => x.id)]) lit.add(c) } beadT = performance.now(); go() }
+  function choose(id, p) { const r = id && rel(id); sel = id; path = p || (r && (r.label || r.path.length > 2) ? r.path : []); lit = null; if (id) { lit = new Set(path); (function up(i) { lit.add(i); P[i].parents.forEach(up) })(id);; for (const c of [...partners(id).map(x => x.id), ...kids(id).map(x => x.id)]) lit.add(c) } beadT = performance.now(); go() }
   const go = () => { dirty = true; if (!raf && alive) raf = requestAnimationFrame(frame) }
   function trace(e, t) { // draws part of a thread, stitched when it isn't proven
     const n = Math.max(1, Math.round(e.pts.length * t)); g.beginPath(); g.moveTo(...e.pts[0]); for (let i = 1; i < n; i++) g.lineTo(...e.pts[i]); g.stroke() }
@@ -1058,7 +1070,7 @@ function showPerson(id) {
     ${p.birth || p.death || p.formerly || p.work ? `<dl>${p.birth ? `<div><dt>${W.born}</dt><dd>${esc(when(p.birth))}</dd></div>` : ''}${p.death ? `<div><dt>${W.died}</dt><dd>${esc(when(p.death))}</dd></div>` : ''}${p.work ? `<div><dt>${W.work}</dt><dd>${esc(p.work)}</dd></div>` : ''}${p.formerly ? `<div><dt>${W.aka}</dt><dd>${esc(p.formerly)}</dd></div>` : ''}</dl>` : ''}
     ${p.oneOf ? group(W.whichOne(p.oneOf.length), p.oneOf, i => life(P[i])) : gap ? group(W.gap, [gap.id]) : ''}
     ${tales.length ? `<section><h3>${W.storiesAbout(tales.length, given(p))}</h3><div class="leads">${tales.map(lead).join('')}</div></section>` : ''}
-    ${r.path.length > 1 && r.label ? `<section class="chain"><h3>${W.connected}</h3><ol>${r.path.map((x, i) => `<li class="${i ? linkSure(r.path[i - 1], x) : ''}" style="--c:${WOOLS[P[x].thread][0]};--i:${i}"><button data-p="${x}">${tile(x)}<span>${x === ME ? W.you : esc(P[x].name)}</span></button></li>`).join('')}</ol>
+    ${r.path.length > 1 && (r.label || r.path.length > 2) ? `<section class="chain"><h3>${W.connected}</h3><ol>${r.path.map((x, i) => `<li class="${i ? linkSure(r.path[i - 1], x) : ''}" style="--c:${WOOLS[P[x].thread][0]};--i:${i}"><button data-p="${x}">${tile(x)}<span>${x === ME ? W.you : esc(P[x].name)}</span></button></li>`).join('')}</ol>
       <p class="sure ${sure}"><b>${W.sure[sure]}.</b> ${W.sureText[sure]}</p>${r.path.length > 2 ? `<button class="go" data-tour="${id}">${W.follow}</button>` : ''}</section>` : ''}
     ${homes.length ? `<section><h3>${homes.some(v => 'hp'.includes(v[3])) ? W.lived(given(p), p.sex === 'm') : W.recorded(given(p))}</h3><ol class="homes" style="--c:${WOOLS[p.thread][0]}">${homes.map(v => { const x = spot(v[0]); return `<li><button data-spot="${x.id}"><b>${esc(x.n)}</b><small>${esc(x.c)}</small><time>${esc(Atlas.span(v, true))}</time></button></li>` }).join('')}</ol>${view === 'map' ? '' : `<button class="quiet" data-map="${id}">${icon('map')} ${W.onMap}</button>`}</section>` : ''}
     ${group(W.parents, p.parents, q => stitch(q) === 'known' ? undefined : W.sureParent(stitch(q), P[q].sex === 'm'))}
@@ -1123,7 +1135,8 @@ const tale = (s, wide) => `<article class="tale${wide ? ' wide' : ''}" id="${s.i
 const opening = t => { let o = ''; for (const x of t.split(/(?<=\.) (?=\p{Lu})/u)) { if (o && (o.length > 100 || (o + x).length > 230)) break; o += (o && ' ') + x } return o }      // the first sentence or two, so that every card has about as much to read
 const teaser = s => `<button class="tale teaser" data-story="${s.id}">${cloth(s)}<span class="in"><span class="ago">${esc(s.when)} · ${esc(s.where)}</span><b>${esc(s.title)}</b><span class="txt">${esc(opening(s.text))}</span><span class="more">${W.readIt} ${icon('next')}</span></span></button>`
 const few = () => { const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), n = D.stories.length; return [...new Set([0, 1, 2].map(i => D.stories[(day * 3 + i) * 7 % n]))] }   // a different three each day
-const gapCard = (note, act) => { const o = D.open; return o ? `<section class="wrap"><div class="gapcard"><div><h2>${esc(o.title)}</h2><p>${esc(note ? o.note : o.text)}</p>${act ? `<button class="go" data-p="${o.id}">${W.askWho}</button>` : ''}</div>${folk(o.who)}</div></section>` : '' }
+const look = s => s ? `<a class="go" href="${esc(s[1])}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>` : ''       // something worth seeing on another site: [what the button says, its address]
+const gapCard = (note, act) => { const o = D.open; return o ? `<section class="wrap"><div class="gapcard"><div><h2>${esc(o.title)}</h2><p>${esc(note ? o.note : o.text)}</p>${act || o.see ? `<div class="acts">${look(o.see)}${act ? `<button class="${o.see ? 'quiet' : 'go'}" data-p="${o.id}">${W.askWho}</button>` : ''}</div>` : ''}</div>${folk(o.who)}</div></section>` : '' }
 // Each ribbon weaves itself across as it comes into view
 function ribbons(el) {
   const who = c => c.dataset.who.split(' '), done = new Set(), io = new IntersectionObserver(es => es.forEach(({ target: c, isIntersecting }) => { if (!isIntersecting) return; io.unobserve(c); done.add(c); const t0 = performance.now(); (function go(now) { const u = calm.matches ? 1 : clamp((now - t0) / 1300, 0, 1); drawRibbon(c, who(c), easeOut(u)); if (u < 1 && c.isConnected) requestAnimationFrame(go) })(t0) }), { rootMargin: '0px 0px -5% 0px' })
@@ -1186,10 +1199,10 @@ async function tell(id) { const text = W.note(P[id].name, life(P[id]))
 
 const PAGES = {
   home(el) {
-    const all = real(), oldest = all.reduce((a, b) => b.b && (!a.b || b.b < a.b) ? b : a, { b: 0 }), me = D.viewers.find(v => v.id === ME)
+    const all = real(), oldest = all.reduce((a, b) => b.b && (!a.b || b.b < a.b) && rel(b.id).label ? b : a, { b: 0 }), me = D.viewers.find(v => v.id === ME)
     // the longest line of parents, so the tour ends on an ancestor and not on an ancestor’s sister
     const climb = id => P[id].parents.map(climb).reduce((a, b) => b.n + 1 > a.n ? { id: b.id, n: b.n + 1 } : a, { id, n: 0 }), top = climb(D.root).id
-    const near = D.people.filter(p => p.id !== ME && !p.maybe).map(p => [p.id, rel(p.id).path.length]).sort((a, b) => a[1] - b[1])
+    const near = D.people.filter(p => p.id !== ME && !p.maybe && rel(p.id).label).map(p => [p.id, rel(p.id).path.length]).sort((a, b) => a[1] - b[1])
     const same = near.length > 6 ? near.filter(x => x[1] <= near[5][1]).length : 6      // six people, or up to nine if that keeps grandparents together
     const close = near.slice(0, same > 9 ? 6 : same).map(x => x[0])
     el.innerHTML = `<section class="hero"><canvas aria-hidden="true"></canvas><div class="in"><p class="hello">${W.hello(esc(me.name))}</p><h1>${W.hero(all.length, D.threads.length, oldest.b, /^c\./.test(oldest.birth)).join(',<br>')}.</h1>
@@ -1270,7 +1283,7 @@ const PAGES = {
   },
   solve(el) {
     el.innerHTML = `<div class="wrap head"><h1>${W.solve}</h1><p>${W.solveText}</p>${D.puzzles.length ? '' : `<p class="empty">${W.noPuzzles}</p>`}</div>
-      <section class="wrap"><div class="puz">${D.puzzles.map(z => `<article><h2>${esc(z.q)}</h2><p>${esc(z.a)}</p><p class="ref">${esc(z.get)}</p><button class="quiet" data-p="${z.who}">${W.aboutWho(esc(first(P[z.who])))}</button></article>`).join('')}</div></section>
+      <section class="wrap"><div class="puz">${D.puzzles.map(z => `<article><h2>${esc(z.q)}</h2><p>${esc(z.a)}</p><p class="ref">${esc(z.get)}</p><div class="acts">${look(z.see)}<button class="quiet" data-p="${z.who}">${W.aboutWho(esc(first(P[z.who])))}</button></div></article>`).join('')}</div></section>
       ${D.corrections.length ? `<section class="wrap"><h2>${W.fixed}</h2><p>${W.fixedText}</p><div class="fixes">${D.corrections.map(c => `<button class="fix" data-p="${c.who}">${tile(c.who)}<span class="was"><s>${esc(c.was)}</s></span><b>${esc(c.now)}</b><span class="why">${esc(c.why)}</span></button>`).join('')}</div></section>` : ''}`
     reveal(el)
   },
